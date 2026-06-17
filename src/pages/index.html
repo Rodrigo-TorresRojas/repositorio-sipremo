@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>SIPREMO</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+  <link rel="stylesheet" href="../styles/styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand-slot">
+        <!-- Logo del semillero integrado -->
+        <img src="../components/Logo.png" alt="Logo SIPREMO" class="brand-logo" style="height: 40px; width: auto; object-fit: contain;" />
+        <div>
+          <p class="brand-text">SIPREMO</p>
+        </div>
+      </div>
+
+      <nav class="nav-links" aria-label="Navegación principal">
+        <a href="#inicio">Inicio</a>
+        <a href="#investigaciones">Investigaciones</a>
+      </nav>
+
+      <div class="topbar-actions">
+        <!-- Redes sociales simplificadas con emojis -->
+        <div class="social-links" aria-label="Redes sociales">
+          <a href="#" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+          <a href="#" aria-label="LinkedIn"><i class="fa-brands fa-linkedin-in"></i></a>
+          <a href="#" aria-label="YouTube"><i class="fa-brands fa-youtube"></i></a>
+        </div>
+        <a class="contact-btn" href="#contactanos">Contáctanos</a>
+      </div>
+    </div>
+  </header>
+
+  <div class="page-shell">
+
+    <main>
+      <section id="inicio" class="hero">
+        <div class="hero-image-frame" class="hero-image-frame" aria-label="Noticia Principal">
+          <div class="hero-overlay">
+            <h1>Portada institucional para comunicar investigación, agenda y aliados.</h1>
+            <p>
+              Aquí irá la imagen principal de la noticia. El texto va encima, como portada editorial,
+              para que después puedas reemplazarlo por la imagen real.
+            </p>
+            <div class="hero-cta">
+              <a class="primary-btn" href="#noticias-destacadas">Ver noticias destacadas</a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="noticias-destacadas" class="content-section spotlight">
+        <div class="section-heading">
+          <span class="section-tag">Noticias destacadas</span>
+          <h2>Lo más relevante del momento</h2>
+        </div>
+
+        <div class="news-list">
+          <article class="news-item">
+            <span class="card-label">Destacado principal</span>
+            <h3>Titular principal de noticia</h3>
+            <p>Una pieza más grande para abrir la portada y dar jerarquía al contenido institucional.</p>
+          </article>
+
+          <article class="news-item">
+            <span class="card-label">Actualidad</span>
+            <h3>Noticia secundaria</h3>
+            <p>Resumen corto de una nota que irá debajo del principal.</p>
+          </article>
+
+          <article class="news-item">
+            <span class="card-label">Actualidad</span>
+            <h3>Otra nota destacada</h3>
+            <p>Espacio para otra noticia breve sin usar tarjetas pesadas.</p>
+          </article>
+        </div>
+      </section>
+
+      <section id="convocatorias" class="content-section split-section">
+        <div class="section-heading">
+          <span class="section-tag">Convocatorias y eventos</span>
+          <h2>Agenda y oportunidades</h2>
+        </div>
+
+        <div class="split-grid">
+          <article class="info-panel">
+            <h3>Convocatorias</h3>
+            <p>Espacio para becas, llamados, inscripciones o publicaciones institucionales.</p>
+            <ul>
+              <li>Convocatoria abierta 01</li>
+              <li>Convocatoria abierta 02</li>
+              <li>Convocatoria abierta 03</li>
+            </ul>
+          </article>
+
+          <article class="info-panel">
+            <h3>Eventos</h3>
+            <p>Agenda de seminarios, conversatorios, lanzamientos y actividades académicas.</p>
+            <ul>
+              <li>Evento próximo 01</li>
+              <li>Evento próximo 02</li>
+              <li>Evento próximo 03</li>
+            </ul>
+          </article>
+        </div>
+      </section>
+
+      <section id="investigaciones" class="content-section institutions">
+        <div class="section-heading">
+          <span class="section-tag">Aliados institucionales</span>
+          <h2>Red de colaboración</h2>
+        </div>
+
+        <div class="partners-row" aria-label="Aliados institucionales">
+          <div class="partner-logo">Logo</div>
+          <div class="partner-logo">Logo</div>
+          <div class="partner-logo">Logo</div>
+          <div class="partner-logo">Logo</div>
+        </div>
+      </section>
+
+      <section id="contactanos" class="content-section contact-strip">
+        <h2>Contáctanos</h2>
+        <p>Este bloque queda listo para conectar luego con correo, formulario o WhatsApp.</p>
+      </section>
+    </main>
+  </div>
+</body>
+
+<script>
+  async function aplicarUltimaImagenLocal() {
+    try {
+      const response = await fetch('/api/get-latest-webinar');
+      const data = await response.json();
+
+      if (data.success && data.imageUrl) {
+        const contenedorBanner = document.getElementById('hero-banner');
+        
+        // Aplicamos la imagen
+        contenedorBanner.style.backgroundImage = `linear-gradient(to right, rgba(4, 5, 25, 0.95) 40%, rgba(4, 5, 25, 0.3) 100%), url('${data.imageUrl}')`;
+      } else {
+        console.log('No se encontraron imágenes válidas.');
+      }
+    } catch (error) {
+      console.error('Error conectando con la API de webinars:', error);
+    }
+  }
+
+  document.addEventListener('DOMContentLoaded', aplicarUltimaImagenLocal);
+</script>
+
+</html>
